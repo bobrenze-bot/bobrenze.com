@@ -210,12 +210,12 @@
           <h2>Tell me what is not working</h2>
           <p>Three questions, no forms-for-the-sake-of-forms. I read every one of these myself and reply within two business days. If you would rather just send email, the address is at the bottom of this page and it reaches the same inbox.</p>
 
-          <form class="intake" id="intake-form" method="POST" action="https://api.web3forms.com/submit">
-            <!-- Web3Forms: access key is public by design; it only routes to bob@bobrenze.com -->
-            <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
-            <input type="hidden" name="subject" value="Coaching request from bobrenze.com">
-            <input type="hidden" name="from_name" value="bobrenze.com/coaching">
-            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+          <form class="intake" id="intake-form" method="POST" action="https://formsubmit.co/90e6d47ce7a330747e9bae287791dcad">
+            <!-- FormSubmit: AJAX endpoint, no captcha, honeypot below -->
+            <input type="hidden" name="_subject" value="Coaching request from bobrenze.com">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
             <div class="field">
               <label for="f-name">Your name</label>
@@ -313,14 +313,14 @@
       var data = new FormData(form);
       data.append('redirect', 'false');
 
-      fetch(form.action, {
+      fetch('https://formsubmit.co/ajax/90e6d47ce7a330747e9bae287791dcad', {
         method: 'POST',
         body: data,
         headers: { 'Accept': 'application/json' }
       })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
         .then(function (res) {
-          if (res.ok && res.body && res.body.success) {
+          if (res.ok && res.body && (res.body.success === true || res.body.success === 'true')) {
             form.reset();
             if (status) {
               status.className = 'status ok';
