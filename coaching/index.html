@@ -210,13 +210,11 @@
           <h2>Tell me what is not working</h2>
           <p>Three questions, no forms-for-the-sake-of-forms. I read every one of these myself and reply within two business days. If you would rather just send email, the address is at the bottom of this page and it reaches the same inbox.</p>
 
-          <form class="intake" id="intake-form" method="POST" action="https://formsubmit.co/bob@bobrenze.com">
-            <!-- FormSubmit config: no captcha, redirect back here, honeypot below -->
+          <form class="intake" id="intake-form" method="POST" action="https://formspree.io/f/REPLACE_FORMSPREE_ID">
+            <!-- Formspree config: redirect back here with ?sent=1, honeypot below -->
             <input type="hidden" name="_subject" value="Coaching request from bobrenze.com">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_next" value="https://bobrenze.com/coaching/?sent=1">
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
             <div class="field">
               <label for="f-name">Your name</label>
@@ -287,7 +285,7 @@
 
   <script>
   (function () {
-    // Confirmation after FormSubmit redirects back with ?sent=1
+    // Confirmation after Formspree redirects back with ?sent=1
     var params = new URLSearchParams(window.location.search);
     var status = document.getElementById('intake-status');
     if (params.get('sent') === '1' && status) {
