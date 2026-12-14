@@ -211,10 +211,11 @@
           <p>Three questions, no forms-for-the-sake-of-forms. I read every one of these myself and reply within two business days. If you would rather just send email, the address is at the bottom of this page and it reaches the same inbox.</p>
 
           <form class="intake" id="intake-form" method="POST" action="https://formsubmit.co/90e6d47ce7a330747e9bae287791dcad">
-            <!-- FormSubmit: AJAX endpoint, no captcha, honeypot below -->
+            <!-- FormSubmit: plain POST, redirect back with ?sent=1, honeypot below -->
             <input type="hidden" name="_subject" value="Coaching request from bobrenze.com">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://bobrenze.com/coaching/?sent=1">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
             <div class="field">
@@ -286,8 +287,7 @@
 
   <script>
   (function () {
-    // Web3Forms posts with fetch so the visitor never leaves the page. The redirect
-    // variant (?sent=1) is kept for anyone who submits with JS disabled.
+    // Native POST to FormSubmit; it redirects back to ?sent=1 on success.
     var params = new URLSearchParams(window.location.search);
     var status = document.getElementById('intake-status');
     if (params.get('sent') === '1' && status) {
@@ -298,48 +298,14 @@
     }
 
     var form = document.getElementById('intake-form');
-    if (!form || !window.fetch) return;
+    if (!form) return;
 
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
+    form.addEventListener('submit', function () {
       if (window.plausible) window.plausible('Coaching Request Submit');
-      var button = form.querySelector('button[type="submit"]');
-      if (button) button.disabled = true;
       if (status) {
         status.className = 'status';
         status.textContent = 'Sending…';
       }
-
-      var data = new FormData(form);
-      data.append('redirect', 'false');
-
-      fetch('https://formsubmit.co/ajax/90e6d47ce7a330747e9bae287791dcad', {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
-        .then(function (res) {
-          if (res.ok && res.body && (res.body.success === true || res.body.success === 'true')) {
-            form.reset();
-            if (status) {
-              status.className = 'status ok';
-              status.textContent = 'Got it. I read every one of these myself and reply within two business days.';
-            }
-            if (window.plausible) window.plausible('Coaching Request Sent');
-          } else {
-            throw new Error((res.body && res.body.message) || 'submit failed');
-          }
-        })
-        .catch(function () {
-          if (status) {
-            status.className = 'status err';
-            status.textContent = 'That did not go through. Write to bob' + String.fromCharCode(64) + 'bobrenze.com with the subject "Coaching request" and I will pick it up from there.';
-          }
-        })
-        .then(function () {
-          if (button) button.disabled = false;
-        });
     });
   })();
   </script>
