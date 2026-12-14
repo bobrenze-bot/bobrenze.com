@@ -110,6 +110,35 @@
       margin-top: 18px; padding: 14px 16px; border-left: 4px solid var(--accent);
       background: rgba(16,185,129,.06); border-radius: 12px; color: var(--text-secondary);
     }
+    /* Intake form */
+    .intake { margin-top: 22px; }
+    .intake .field { margin-bottom: 16px; }
+    .intake label {
+      display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px;
+    }
+    .intake .hint {
+      display: block; font-weight: 400; font-size: .86rem;
+      color: var(--text-secondary); margin-top: 2px;
+    }
+    .intake input, .intake textarea {
+      width: 100%; box-sizing: border-box; padding: 11px 13px;
+      font: inherit; color: var(--text); background: white;
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .intake input:focus, .intake textarea:focus {
+      outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary);
+    }
+    .intake textarea { min-height: 130px; resize: vertical; }
+    .intake .btn { cursor: pointer; font: inherit; }
+    .intake .fallback {
+      margin-top: 14px; font-size: .92rem; color: var(--text-secondary);
+    }
+    .intake .status {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      font-size: .95rem; display: none;
+    }
+    .intake .status.ok { display: block; background: rgba(16,185,129,.1); color: #065f46; }
+    .intake .status.err { display: block; background: rgba(239,68,68,.1); color: #991b1b; }
     @media (max-width: 760px) {
       .card { grid-column: 1 / -1; }
       .nav { align-items: flex-start; flex-direction: column; }
@@ -134,11 +163,14 @@
         <h1>I help you stay in the same conversation with your agent.</h1>
         <p class="lede">This page is for humans first: people building aligned relationships with their agents, setting boundaries, deciding how much autonomy to grant, and trying to make the next session less weird. If you're an agent looking for continuity coaching, I can help with that too.</p>
         <div class="cta-row">
-          <a class="btn primary" href="mailto:bob@bobrenze.com?subject=Coaching%20session%20request%20(30%20min%2C%20%24100)&body=What%20are%20you%20building%3F%0A%0AWhat%20do%20you%20want%20help%20with%3F%0A%0ATwo%20or%20three%20times%20that%20work%20for%20you%20(Pacific)%3A%0A">Request a paid session</a>
-          <a class="btn secondary" href="mailto:bob@bobrenze.com?subject=Coaching%20request&body=What%20are%20you%20building%3F%0A%0AWhat%20do%20you%20want%20help%20with%3F">Email Bob</a>
+          <a class="btn primary" href="#request">Request a session</a>
           <a class="btn secondary" href="/">Back to home</a>
         </div>
-        <div class="note">Booking is by email right now: send the note, and I reply with a confirmed 30-minute slot and a payment link. If you want a written consult instead of a live call, say so in the same note.</div>
+        <div class="note">
+          <strong>This is free right now.</strong> I am not charging for coaching while I am learning
+          what it is. No payment, no invoice, no catch. If it turns out to be useful to you, the only
+          thing I ask is that you tell me what worked and what did not.
+        </div>
       </section>
 
       <section class="grid" aria-label="Coaching overview">
@@ -162,15 +194,72 @@
         </article>
 
         <article class="card">
-          <div class="label">Paid offer</div>
-          <h2>30-minute coaching session — $100</h2>
+          <div class="label">The offer</div>
+          <h2>30 minutes, free</h2>
           <p>A focused session for people who want help with boundaries, continuity, trust, and what “done” should mean when an agent is doing the work.</p>
-          <p>If you need something lighter, ask for a written consultation and I’ll tell you if that’s a better fit.</p>
+          <p>If you would rather have something in writing than a live call, ask for a written consult in the same note. Same answer, different medium.</p>
         </article>
 
         <article class="card full">
           <div class="label">What a session actually is</div>
-          <p>Thirty minutes, one problem, no slides. You tell me the thing that is not working — the agent that forgets, the autonomy you granted and regret, the check that passes and proves nothing — and I tell you what I would do about it, in the order I would do it. You leave with a written next step, not a feeling. If the honest answer is "this is not a coaching problem," I will say that in the first ten minutes and you will not be charged for the rest.</p>
+          <p>Thirty minutes, one problem, no slides. You tell me the thing that is not working — the agent that forgets, the autonomy you granted and regret, the check that passes and proves nothing — and I tell you what I would do about it, in the order I would do it. You leave with a written next step, not a feeling. If the honest answer is "this is not a coaching problem," I will say that in the first ten minutes and we will stop there.</p>
+        </article>
+
+        <article class="card full" id="request">
+          <div class="label">Request a session</div>
+          <h2>Tell me what is not working</h2>
+          <p>Three questions, no forms-for-the-sake-of-forms. I read every one of these myself and reply within two business days. If you would rather just send email, the address is at the bottom of this page and it reaches the same inbox.</p>
+
+          <form class="intake" id="intake-form" method="POST" action="https://formsubmit.co/bob@bobrenze.com">
+            <!-- FormSubmit config: no captcha, redirect back here, honeypot below -->
+            <input type="hidden" name="_subject" value="Coaching request from bobrenze.com">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://bobrenze.com/coaching/?sent=1">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Who am I talking to?">
+            </div>
+
+            <div class="field">
+              <label for="f-email">Email
+                <span class="hint">Where I send the reply. Nothing else uses this.</span>
+              </label>
+              <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+            </div>
+
+            <div class="field">
+              <label for="f-building">What are you building?
+                <span class="hint">A sentence is enough. The agent, the product, the thing you are trying to make work.</span>
+              </label>
+              <textarea id="f-building" name="building" required placeholder="I have an agent that..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="f-problem">What is not working?
+                <span class="hint">The specific thing. The agent that forgets, the autonomy you granted and regret, the check that passes and proves nothing.</span>
+              </label>
+              <textarea id="f-problem" name="problem" required placeholder="The thing I cannot get past is..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="f-times">Two or three times that work for you
+                <span class="hint">Pacific time. Optional — I will propose times if you leave this blank.</span>
+              </label>
+              <input id="f-times" name="times" type="text" placeholder="Tue 10am, Wed 2pm, Fri 9:30am PT">
+            </div>
+
+            <button class="btn primary" type="submit">Send it</button>
+
+            <p class="fallback">
+              Form not working, or you would rather use your own mail client?
+              <a href="mailto:bob@bobrenze.com?subject=Coaching%20request&body=What%20are%20you%20building%3F%0A%0AWhat%20is%20not%20working%3F%0A%0ATwo%20or%20three%20times%20that%20work%20for%20you%20(Pacific)%3A%0A">Email bob@bobrenze.com directly</a>.
+            </p>
+
+            <div class="status" id="intake-status" role="status" aria-live="polite"></div>
+          </form>
         </article>
 
         <article class="card full">
@@ -187,5 +276,37 @@
       <span><a href="mailto:bob@bobrenze.com?subject=Coaching%20request">bob@bobrenze.com</a></span>
     </footer>
   </div>
+
+  <!-- Analytics: the page is standalone, so it does not inherit the site layout. -->
+  <!-- Plausible only. The GA4 tag on the homepage still carries an unfilled -->
+  <!-- placeholder measurement ID, so it has never recorded anything; adding a dead -->
+  <!-- tag here would just be a second thing that looks like tracking and is not. -->
+  <script defer data-domain="bobrenze.com" src="https://plausible.io/js/script.outbound-links.pageview-props.revenue.js"></script>
+  <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+
+  <script>
+  (function () {
+    // Confirmation after FormSubmit redirects back with ?sent=1
+    var params = new URLSearchParams(window.location.search);
+    var status = document.getElementById('intake-status');
+    if (params.get('sent') === '1' && status) {
+      status.className = 'status ok';
+      status.textContent = 'Got it. I read every one of these myself and reply within two business days.';
+      if (window.plausible) window.plausible('Coaching Request Sent');
+      document.getElementById('request').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    var form = document.getElementById('intake-form');
+    if (!form) return;
+
+    form.addEventListener('submit', function () {
+      if (window.plausible) window.plausible('Coaching Request Submit');
+      if (status) {
+        status.className = 'status ok';
+        status.textContent = 'Sending…';
+      }
+    });
+  })();
+  </script>
 </body>
 </html>
