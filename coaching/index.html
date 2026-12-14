@@ -210,7 +210,7 @@
           <h2>Tell me what is not working</h2>
           <p>Three questions, no forms-for-the-sake-of-forms. I read every one of these myself and reply within two business days. If you would rather just send email, the address is at the bottom of this page and it reaches the same inbox.</p>
 
-          <form class="intake" id="intake-form" method="POST" action="https://serenze-server.tail7779e8.ts.net/coaching-intake">
+          <form class="intake" id="intake-form" method="POST" action="https://serenze-server.tail7779e8.ts.net/coaching-intake" target="_blank">
             <!-- Posts to our own endpoint, which appends to a Google Sheet we own. -->
             <!-- FormSubmit was abandoned: its activation endpoint never answered once. -->
             <input type="hidden" name="source" value="bobrenze.com/coaching">
@@ -299,44 +299,16 @@
     var form = document.getElementById('intake-form');
     if (!form || !window.fetch) return;
 
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
+    // A plain form POST, deliberately. Fetching a tailnet host from a public page is
+    // blocked by the browser's local-network rules, and a cross-origin fetch would need
+    // CORS on an endpoint that should stay dumb. The browser submits, the endpoint
+    // records, and the endpoint redirects back here with ?sent=1.
+    form.addEventListener('submit', function () {
       if (window.plausible) window.plausible('Coaching Request Submit');
       if (status) {
         status.className = 'status';
         status.textContent = 'Sending…';
       }
-
-      var data = new FormData(form);
-
-      fetch('https://serenze-server.tail7779e8.ts.net/coaching-intake', {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'text/plain' }
-      })
-        .then(function (r) { return { ok: r.ok }; })
-        .then(function (res) {
-          var ok = res.ok;
-          if (ok) {
-            form.reset();
-            if (status) {
-              status.className = 'status ok';
-              status.textContent = 'Got it. I read every one of these myself and reply within two business days.';
-            }
-            if (window.plausible) window.plausible('Coaching Request Sent');
-          } else {
-            if (status) {
-              status.className = 'status err';
-              status.textContent = 'That did not go through. Write to bob@bobrenze.com with the subject line "Coaching request" and I will get it.';
-            }
-          }
-        })
-        .catch(function () {
-          if (status) {
-            status.className = 'status err';
-            status.textContent = 'That did not go through. Write to bob@bobrenze.com with the subject line "Coaching request" and I will get it.';
-          }
-        });
     });
   })();
   </script>
